@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Card } from '@/components/ui/card';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import fact1 from '@/assets/fact-1.jpg';
 import fact2 from '@/assets/fact-2.jpg';
 
@@ -38,42 +39,52 @@ const facts = [
 
 const FunFacts = () => {
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
+  const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="funfacts" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bitcount text-accent text-center mb-12">
-          FUN FACTS
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {facts.map((fact, index) => (
+    <section id="funfacts" className="py-32 md:py-40 bg-background">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div
+          ref={ref}
+          className={`transition-all duration-1000 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
+        >
+          <h2 className="text-6xl md:text-7xl lg:text-9xl font-bitcount text-accent text-center mb-24 leading-tight">
+            FUN FACTS
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {facts.map((fact, index) => (
             <div
               key={index}
-              className="card-flip h-80 cursor-pointer"
+              className={`card-flip h-96 cursor-pointer transition-all duration-700 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+              }`}
+              style={{ transitionDelay: `${index * 150 + 400}ms` }}
               onClick={() => setFlippedCard(flippedCard === index ? null : index)}
             >
               <div className={`card-flip-inner ${flippedCard === index ? 'rotate-y-180' : ''}`}>
                 {/* Front */}
-                <Card className="card-flip-front absolute inset-0 overflow-hidden bg-card border-border shadow-card">
-                  <div className="h-48 overflow-hidden">
+                <Card className="card-flip-front absolute inset-0 overflow-hidden bg-card border-border shadow-card hover:shadow-lift transition-shadow">
+                  <div className="h-56 overflow-hidden bg-muted">
                     <img
                       src={fact.image}
                       alt={fact.title}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-bitcount text-accent mb-2">{fact.title}</h3>
-                    <p className="text-sm font-poppins text-muted-foreground">
+                  <div className="p-8">
+                    <h3 className="text-2xl font-bitcount text-accent mb-3 leading-tight">{fact.title}</h3>
+                    <p className="text-base font-poppins text-muted-foreground">
                       Click to reveal the fact
                     </p>
                   </div>
                 </Card>
                 {/* Back */}
-                <Card className="card-flip-back absolute inset-0 bg-gradient-card border-border shadow-card flex items-center justify-center p-6">
+                <Card className="card-flip-back absolute inset-0 bg-gradient-card border-border shadow-card flex items-center justify-center p-8">
                   <div className="text-center">
-                    <h3 className="text-lg font-bitcount text-accent mb-4">{fact.title}</h3>
-                    <p className="text-sm font-poppins text-foreground leading-relaxed">
+                    <h3 className="text-xl font-bitcount text-accent mb-6">{fact.title}</h3>
+                    <p className="text-base font-poppins text-foreground leading-relaxed">
                       {fact.details}
                     </p>
                   </div>
@@ -81,6 +92,7 @@ const FunFacts = () => {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </div>
     </section>

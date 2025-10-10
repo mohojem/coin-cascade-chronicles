@@ -1,4 +1,5 @@
 import GameCard from './GameCard';
+import { useScrollReveal } from '@/hooks/useScrollReveal';
 import game1 from '@/assets/game-1.jpg';
 import game2 from '@/assets/game-2.jpg';
 import game3 from '@/assets/game-3.jpg';
@@ -84,16 +85,33 @@ const games = [
 ];
 
 const TopGames = () => {
+  const { ref, isVisible } = useScrollReveal();
+
   return (
-    <section id="top10" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <h2 className="text-4xl md:text-5xl font-bitcount text-accent text-center mb-12">
-          TOP 10 GAMES
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {games.map((game) => (
-            <GameCard key={game.title} {...game} />
-          ))}
+    <section id="top10" className="py-32 md:py-40 bg-muted/30">
+      <div className="container mx-auto px-4 max-w-7xl">
+        <div
+          ref={ref}
+          className={`transition-all duration-1000 delay-200 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+          }`}
+        >
+          <h2 className="text-6xl md:text-7xl lg:text-9xl font-bitcount text-accent text-center mb-24 leading-tight">
+            TOP 10 GAMES
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
+            {games.map((game, index) => (
+              <div
+                key={game.title}
+                className={`transition-all duration-700 ${
+                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+                }`}
+                style={{ transitionDelay: `${index * 100 + 400}ms` }}
+              >
+                <GameCard {...game} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

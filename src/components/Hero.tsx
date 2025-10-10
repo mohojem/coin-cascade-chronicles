@@ -17,10 +17,10 @@ const Hero = () => {
     >
       <div className="absolute inset-0 bg-gradient-hero opacity-90" />
       <div className="relative z-10 container mx-auto px-4 text-center">
-        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bitcount text-retro-navy mb-6 animate-fade-in">
-          RETRO GAMES
+        <h1 className="text-6xl md:text-8xl lg:text-[12rem] font-bitcount text-retro-navy mb-8 animate-fade-in leading-none">
+          RETRO<br/>GAMES
         </h1>
-        <p className="text-xl md:text-2xl font-poppins text-foreground mb-8 max-w-2xl mx-auto animate-slide-up">
+        <p className="text-2xl md:text-3xl lg:text-4xl font-poppins text-foreground mb-12 max-w-4xl mx-auto animate-slide-up leading-relaxed">
           Remember saving every coin to play one more level?
         </p>
         <Button

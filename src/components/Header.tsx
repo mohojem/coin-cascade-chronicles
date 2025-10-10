@@ -37,7 +37,7 @@ const Header = () => {
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="text-sm font-poppins text-foreground hover:text-primary transition-colors"
+              className="text-sm font-poppins text-beige hover:text-primary transition-colors font-medium"
             >
               {item.label}
             </button>
